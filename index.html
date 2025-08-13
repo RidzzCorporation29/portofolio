@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>[Nama Anda] – Portofolio</title>
+  <meta name="description" content="Portofolio profesional RJ." />
+  <meta property="og:title" content="Portofolio RJ" />
+  <meta property="og:description" content="Karya, pengalaman, dan kontak RIDZZKC." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23000000'/%3E%3Ctext x='50' y='58' font-size='58' text-anchor='middle' fill='%23FFD700' font-family='Montserrat,Arial,Helvetica,sans-serif'%3ER%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0b0b0b;        /* Hitam pekat */
+      --bg-soft:#121212;   /* Hitam lembut */
+      --text:#f3f3f3;      /* Putih lembut */
+      --muted:#bdbdbd;     /* Abu lembut */
+      --gold:#ffd700;      /* Emas klasik */
+      --gold-soft:#e6c200; /* Emas sedikit redup */
+      --card:#0f0f0f;      /* Card background */
+      --shadow: 0 10px 30px rgba(0,0,0,.45);
+      --radius: 16px;
+      --radius-lg: 24px;
+      --maxw:1100px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0; font-family: 'Montserrat', system-ui, -apple-system, Arial, sans-serif;
+      background: radial-gradient(1200px 600px at 80% -10%, rgba(255,215,0,.06), transparent 60%),
+                  radial-gradient(900px 400px at 10% 120%, rgba(255,215,0,.05), transparent 55%),
+                  var(--bg);
+      color:var(--text);
+    }
+    a{color:inherit; text-decoration:none}
+    img{max-width:100%; display:block}
+
+    /* Header */
+    .nav{
+      position:sticky; top:0; z-index:50;
+      backdrop-filter:saturate(160%) blur(10px);
+      background:linear-gradient(to bottom, rgba(0,0,0,.85), rgba(0,0,0,.55));
+      border-bottom:1px solid rgba(255,215,0,.12);
+    }
+    .nav-inner{max-width:var(--maxw); margin:auto; display:flex; align-items:center; gap:16px; padding:14px 20px}
+    .brand{display:flex; align-items:center; gap:10px; font-weight:800; letter-spacing:.5px}
+    .brand-badge{width:36px; height:36px; display:grid; place-items:center; border-radius:12px; background:linear-gradient(135deg, var(--gold), var(--gold-soft)); color:#000; box-shadow:var(--shadow)}
+    .brand span{font-size:18px}
+    .nav-links{margin-left:auto; display:flex; gap:18px; align-items:center}
+    .nav-links a{padding:10px 12px; border-radius:12px; color:var(--muted)}
+    .nav-links a:hover{color:var(--text); background:rgba(255,215,0,.08)}
+    .btn-primary{background:linear-gradient(135deg, var(--gold), var(--gold-soft)); color:#000; font-weight:700; padding:10px 16px; border-radius:14px; box-shadow:var(--shadow)}
+    .btn-primary:hover{transform:translateY(-1px); filter:saturate(105%)}
+
+    /* Hero */
+    .hero{max-width:var(--maxw); margin:40px auto 0; display:grid; grid-template-columns:1.2fr .8fr; gap:28px; padding:28px 20px}
+    .hero-card{background:linear-gradient(180deg, rgba(255,215,0,.06), rgba(255,215,0,0) 60%), var(--card); border:1px solid rgba(255,215,0,.12); border-radius:var(--radius-lg); box-shadow:var(--shadow); padding:34px}
+    .kicker{color:var(--gold); font-weight:700; text-transform:uppercase; font-size:12px; letter-spacing:2px}
+    h1{margin:10px 0 10px; font-size:48px; line-height:1.05}
+    .lead{color:#ddd; font-size:18px}
+    .hero-cta{margin-top:22px; display:flex; gap:12px; flex-wrap:wrap}
+    .ghost{border:1px solid rgba(255,215,0,.22); border-radius:14px; padding:10px 16px; color:var(--text)}
+    .ghost:hover{background:rgba(255,215,0,.08)}
+
+    .hero-photo{position:relative}
+    .frame{border-radius:22px; overflow:hidden; border:1px solid rgba(255,215,0,.2); box-shadow:var(--shadow)}
+    .glow{position:absolute; inset:-2px; border-radius:24px; pointer-events:none; background:radial-gradient(300px 160px at 80% 20%, rgba(255,215,0,.18), transparent 40%)}
+
+    /* Sections */
+    section{max-width:var(--maxw); margin:60px auto; padding:0 20px}
+    .section-head{display:flex; justify-content:space-between; align-items:end; gap:14px; margin-bottom:18px}
+    .title{font-size:28px}
+    .subtitle{color:var(--muted); font-size:14px}
+
+    /* About */
+    .about{display:grid; grid-template-columns:1fr 1fr; gap:24px}
+    .card{background:var(--card); border:1px solid rgba(255,215,0,.12); border-radius:var(--radius); padding:22px; box-shadow:var(--shadow)}
+
+    /* Skills */
+    .skills{display:grid; grid-template-columns:repeat(3, 1fr); gap:12px}
+    .chip{padding:10px 12px; border-radius:12px; background:rgba(255,215,0,.08); border:1px solid rgba(255,215,0,.18); color:var(--text); text-align:center}
+
+    /* Projects */
+    .grid{display:grid; grid-template-columns:repeat(3, 1fr); gap:16px}
+    .project{position:relative; overflow:hidden}
+    .project .img{aspect-ratio:16/10; border-radius:16px; border:1px solid rgba(255,215,0,.12); background:#111 url('https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=1200&auto=format&fit=crop') center/cover no-repeat; box-shadow:var(--shadow)}
+    .project .meta{position:absolute; inset:auto 8px 8px 8px; padding:12px 14px; border-radius:14px; background:rgba(0,0,0,.70); border:1px solid rgba(255,215,0,.18); backdrop-filter: blur(6px)}
+    .meta h3{margin:0 0 6px; font-size:18px}
+    .meta p{margin:0; color:var(--muted); font-size:13px}
+
+    /* Experience */
+    .timeline{position:relative; margin-top:10px}
+    .timeline::before{content:""; position:absolute; left:12px; top:0; bottom:0; width:2px; background:linear-gradient(var(--gold), transparent)}
+    .item{position:relative; margin-left:32px; padding:14px 16px; border-left:2px solid rgba(255,215,0,.18)}
+    .dot{position:absolute; left:-7px; top:16px; width:14px; height:14px; background:linear-gradient(135deg,var(--gold),var(--gold-soft)); border-radius:50%; box-shadow:0 0 0 3px rgba(255,215,0,.15)}
+    .item h4{margin:0 0 4px}
+    .item small{color:var(--muted)}
+
+    /* Contact */
+    form{display:grid; gap:12px; max-width:700px}
+    input, textarea{width:100%; background:#0e0e0e; color:var(--text); border:1px solid rgba(255,215,0,.18); border-radius:12px; padding:12px 14px}
+    textarea{min-height:140px; resize:vertical}
+    .submit{justify-self:start}
+
+    /* Footer */
+    footer{margin-top:80px; padding:28px 20px; border-top:1px solid rgba(255,215,0,.12); background:linear-gradient(to top, rgba(0,0,0,.55), rgba(0,0,0,0))}
+    .ft-inner{max-width:var(--maxw); margin:auto; display:flex; align-items:center; justify-content:space-between; gap:16px}
+    .social{display:flex; gap:10px}
+    .icon{width:38px; height:38px; display:grid; place-items:center; border-radius:12px; border:1px solid rgba(255,215,0,.2)}
+    .icon:hover{background:rgba(255,215,0,.08)}
+
+    /* Responsive */
+    @media (max-width: 980px){
+      .hero{grid-template-columns:1fr;}
+      .about{grid-template-columns:1fr}
+      .grid{grid-template-columns:1fr 1fr}
+    }
+    @media (max-width: 640px){
+      h1{font-size:36px}
+      .grid{grid-template-columns:1fr}
+      .skills{grid-template-columns:1fr 1fr}
+      .nav-links{display:none}
+    }
+  </style>
+</head>
+<body>
+  <!-- HEADER / NAVBAR -->
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="#home" aria-label="Beranda">
+        <div class="brand-badge">RIDHO JULIANSYAH</div>
+        <span></span>
+      </a>
+      <nav class="nav-links" aria-label="Navigasi utama">
+        <a href="#about">Tentang</a>
+        <a href="#projects">Proyek</a>
+        <a href="#experience">Pengalaman</a>
+        <a href="#contact">Kontak</a>
+        <a class="btn-primary" href="#contact">Hire Me</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <main id="home" class="hero">
+    <section class="hero-card">
+      <div class="kicker">Portofolio</div>
+      <h1>Halo, saya <span style="color:var(--gold)">Ridho Juliansyah</span> — <br/>[Programmer dan sales marketing]</h1>
+      <p class="lead">Saya membantu brand dan bisnis membangun produk digital yang elegan dan berkinerja tinggi. Spesialis di [programmer & sales marketing].</p>
+      <div class="hero-cta">
+        <a class="btn-primary" href="#projects">Lihat Proyek</a>
+        <a class="ghost" href="#about">Tentang Saya</a>
+      </div>
+    </section>
+    <aside class="hero-photo">
+      <div class="frame">
+        <!-- GANTI URL FOTO PROFIL DI BAWAH INI -->
+        <img src="https://imgur.com/a/uCbtxdm" alt="Foto profil Ridho Juliansyah" />
+      </div>
+      <div class="glow"></div>
+    </aside>
+  </main>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="section-head">
+      <h2 class="title">Tentang Saya</h2>
+      <p class="subtitle">Ringkasan profil dan kemampuan inti</p>
+    </div>
+    <div class="about">
+      <div class="card">
+        <h3>Perkenalan</h3>
+        <p>Halo! Nama saya Ridho Juliansyah, seorang profesional di bidang Sales & Marketing yang saat ini berkarir di Viar Motor Indonesia. Selama bekerja di Viar, saya bertanggung jawab mengelola strategi pemasaran, mengembangkan jaringan distribusi, dan membangun hubungan jangka panjang dengan pelanggan serta mitra bisnis. Saya memiliki pengalaman dalam meningkatkan penjualan melalui kombinasi pendekatan lapangan (offline marketing) dan kampanye digital yang tepat sasaran.
+Dalam perjalanan karir saya, saya tidak hanya fokus pada target penjualan, tetapi juga pada branding dan customer experience. Saya percaya bahwa penjualan yang berkelanjutan hanya bisa dicapai dengan membangun kepercayaan dan memberikan nilai tambah yang nyata bagi pelanggan. Oleh karena itu, saya terbiasa melakukan analisis pasar, merancang promosi kreatif, dan memanfaatkan data untuk pengambilan keputusan yang lebih efektif.
+Selain berpengalaman di bidang marketing, saya juga memiliki keterampilan teknis dalam pembuatan website. Saya mampu merancang dan membangun situs web profesional yang responsif, user-friendly, dan sesuai kebutuhan bisnis. Dengan kemampuan ini, saya sering membantu UMKM maupun individu untuk memiliki kehadiran digital yang lebih kuat, baik untuk keperluan promosi, penjualan online, maupun branding.
+Kombinasi kemampuan sales marketing dan pengembangan website ini membuat saya dapat memberikan solusi pemasaran yang lebih lengkap — mulai dari strategi penjualan, materi promosi, hingga media digital yang efektif. Saya selalu bersemangat untuk belajar hal baru, beradaptasi dengan tren teknologi, dan menerapkan inovasi dalam setiap pekerjaan yang saya lakukan.
+Ke depan, saya ingin terus berkembang sebagai seorang profesional yang tidak hanya piawai di lapangan, tetapi juga cakap di dunia digital, sehingga mampu membantu perusahaan maupun klien mencapai potensi terbaiknya di era teknologi yang terus berkembang ini..</p>
+        <p>Nilai utama saya: komunikasi jelas, eksekusi cepat, dan hasil terukur.</p>
+      </div>
+      <div class="card">
+        <h3>Keahlian</h3>
+        <div class="skills">
+          <!-- EDIT DAFTAR SKILL DI SINI -->
+          <div class="chip">UI/UX Design</div>
+          <div class="chip">Frontend (HTML/CSS/JS)</div>
+          <div class="chip">React</div>
+          <div class="chip">Node.js</div>
+          <div class="chip">buat wepsite portofolio</div>
+          <div class="chip">marketing</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="section-head">
+      <h2 class="title">Proyek Terpilih</h2>
+      <p class="subtitle">Kumpulan karya terbaik saya</p>
+    </div>
+    <div class="grid">
+      <!-- PROJECT CARD 1 -->
+      <article class="project card">
+        <a href="#" aria-label="Detail Proyek 1">
+          <div class="img" style="background-image:url('https://images.unsplash.com/photo-1521737604893-d14cc237f11d?q=80&w=1200&auto=format&fit=crop')"></div>
+          <div class="meta">
+            <h3>Proyek A – Dashboard Bisnis</h3>
+            <p>Redesain dan pengembangan dashboard dengan fokus pada insight cepat.</p>
+          </div>
+        </a>
+      </article>
+      <!-- PROJECT CARD 2 -->
+      <article class="project card">
+        <a href="#" aria-label="Detail Proyek 2">
+          <div class="img" style="background-image:url('https://images.unsplash.com/photo-1529336953121-a0ce9437f0e1?q=80&w=1200&auto=format&fit=crop')"></div>
+          <div class="meta">
+            <h3>Proyek B – Website Brand</h3>
+            <p>Branding premium dengan nuansa hitam & emas untuk luxury market.</p>
+          </div>
+        </a>
+      </article>
+      <!-- PROJECT CARD 3 -->
+      <article class="project card">
+        <a href="#" aria-label="Detail Proyek 3">
+          <div class="img" style="background-image:url('https://images.unsplash.com/photo-1487014679447-9f8336841d58?q=80&w=1200&auto=format&fit=crop')"></div>
+          <div class="meta">
+            <h3>Proyek C – Mobile App</h3>
+            <p>Desain sistem komponen dan arsitektur navigasi yang efisien.</p>
+          </div>
+        </a>
+      </article>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="section-head">
+      <h2 class="title">Pengalaman</h2>
+      <p class="subtitle">Peran, pencapaian, dan dampak</p>
+    </div>
+    <div class="card timeline">
+      <div class="item">
+        <div class="dot"></div>
+        <h4>Senior Designer – Perusahaan</h4>
+        <small>2022 – Sekarang</small>
+        <p>Meningkatkan konversi 28% melalui perbaikan UX checkout multi-step.</p>
+      </div>
+      <div class="item">
+        <div class="dot"></div>
+        <h4>Frontend Engineer – Startup Y</h4>
+        <small>2020 – 2022</small>
+        <p>Migrasi ke arsitektur komponen, memangkas waktu rilis 35%.</p>
+      </div>
+      <div class="item">
+        <div class="dot"></div>
+        <h4>Freelance – Berbagai Klien</h4>
+        <small>2017 – 2020</small>
+        <p>Mengerjakan lebih dari 40+ proyek website & brand.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="section-head">
+      <h2 class="title">Kontak</h2>
+      <p class="subtitle">Mari diskusikan proyek Anda</p>
+    </div>
+    <div class="card">
+      <!-- Opsi 1 (Formspree): ganti action berikut dengan endpoint Formspree Anda -->
+      <form id="contact-form" action="https://formspree.io/f/your-id" method="POST">
+        <label>
+          Nama
+          <input type="text" name="name" placeholder="Nama Anda" required>
+        </label>
+        <label>
+          Email
+          <input type="email" name="email" placeholder="email@domain.com" required>
+        </label>
+        <label>
+          Pesan
+          <textarea name="message" placeholder="Tuliskan kebutuhan Anda" required></textarea>
+        </label>
+        <button class="btn-primary submit" type="submit">Kirim Pesan</button>
+      </form>
+      <p style="margin-top:8px; color:var(--muted)">Atau email langsung ke: <a href="ridojuliansyah864@gmail.com" style="color:var(--gold)">ridojuliansyah864@gmail.com</a></p>
+    </div>
+  </section>
+
+  <footer>
+    <div class="ft-inner">
+      <div style="display:flex; align-items:center; gap:10px">
+        <div class="brand-badge" aria-hidden="true">R</div>
+        <div>
+          <strong>Ridho Juliansyah</strong><br/>
+          <small style="color:var(--muted)">© <span id="year"></span> Semua hak dilindungi.</small>
+        </div>
+      </div>
+      <div class="social" aria-label="Sosial media">
+        <a class="icon" href="#" aria-label="Instagram" title="Instagram">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5" stroke-width="1.8"/>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" stroke-width="1.8"/>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" stroke-width="2.4"/>
+          </svg>
+        </a>
+        <a class="icon" href="#" aria-label="LinkedIn" title="LinkedIn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-14h4v2" stroke-width="1.8"/>
+            <rect x="2" y="9" width="4" height="11" stroke-width="1.8"/>
+            <circle cx="4" cy="4" r="2" stroke-width="1.8"/>
+          </svg>
+        </a>
+        <a class="icon" href="#" aria-label="GitHub" title="GitHub">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7a5.44 5.44 0 0 0-1.5-3.78 5.07 5.07 0 0 0-.09-3.77S18.73 1.65 16 3.48a13.38 13.38 0 0 0-7 0C6.27 1.65 3.09 1.97 3.09 1.97a5.07 5.07 0 0 0-.09 3.77A5.44 5.44 0 0 0 1.5 9.5c0 5.42 3.3 6.61 6.44 6.95A3.37 3.37 0 0 0 7 19.13V23" stroke-width="1.8"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Tahun otomatis di footer
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Interseksi animasi fade-in sederhana
+    const observer = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting){ e.target.animate([{opacity:0, transform:'translateY(12px)'},{opacity:1, transform:'translateY(0)'}],{duration:600, easing:'ease-out', fill:'forwards'}); observer.unobserve(e.target);} 
+      })
+    },{threshold:.12});
+    document.querySelectorAll('.card, .project').forEach(el=>observer.observe(el));
+
+    // Smooth scroll offset fix for sticky header (optional enhancement)
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', (e)=>{
+        const id = a.getAttribute('href');
+        if(id.length > 1){
+          e.preventDefault();
+          const el = document.querySelector(id);
+          if(!el) return;
+          const y = el.getBoundingClientRect().top + window.scrollY - 70;
+          window.scrollTo({top:y, behavior:'smooth'});
+        }
+      })
+    })
+
+    // Form: tampilkan alert sederhana saat berhasil dipost (untuk Formspree)
+    const form = document.getElementById('contact-form');
+    form.addEventListener('submit', async (e)=>{
+      // Hapus baris berikut bila Anda ingin submit default (tanpa fetch)
+      e.preventDefault();
+      const data = new FormData(form);
+      try{
+        const res = await fetch(form.action, { method:'POST', body: data, headers: { 'Accept': 'application/json' }});
+        if(res.ok){
+          alert('Terima kasih! Pesan Anda sudah terkirim.');
+          form.reset();
+        } else {
+          alert('Maaf, terjadi kesalahan. Coba lagi atau email langsung.');
+        }
+      }catch(err){
+        alert('Tidak dapat mengirim. Periksa koneksi Anda.');
+      }
+    });
+  </script>
+</body>
+</html>
